@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="mb-4">
+  <div class="input-group">
+    <input type="file" name="csv_file" class="form-control" accept=".csv" required>
+    <button class="btn btn-primary" type="submit">Upload CSV</button>
+  </div>
+  <div class="form-text">
+    Format CSV harus berisi kolom: 
+    <code>date</code>, 
+    <code>cpi</code>, 
+    <code>gdp_growth</code>, 
+    <code>unemployment_rate</code> 
+    (header boleh berbeda, asal struktur sama).
+  </div>
+</form>
+
+<div class="row g-4">
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">
+          Indikator Ekonomi
+          {% if uploaded %}
+            (Data Upload)
+          {% else %}
+            (Contoh Data)
+          {% endif %}
+        </h5>
+        <p class="text-muted mb-2">
+          CPI, Pertumbuhan PDB (% y/y), dan Tingkat Pengangguran (%).
+        </p>
+        <canvas id="econChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.ECON_LABELS = {{ labels|tojson|safe }};
+  window.ECON_SERIES = {{ series|tojson|safe }};
+</script>
+{% endblock %}
